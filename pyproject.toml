@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "readme-doctor"
-version = "0.1.0"
+version = "0.1.1"
 description = "给 README 做体检：该有的都有吗，链接还活着吗，能拿去发版吗"
 readme = "README.md"
 requires-python = ">=3.9"

@@ -1,0 +1,28 @@
+name: readme-check
+
+on:
+  workflow_call:
+    inputs:
+      min-score:
+        description: "低于这个分数就失败"
+        required: false
+        type: number
+        default: 75
+      python-version:
+        description: "跑检查用的 Python"
+        required: false
+        type: string
+        default: "3.12"
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+      - name: Install readme-doctor
+        run: python -m pip install "git+https://github.com/AAAAyano206/readme-doctor@v0.1.1"
+      - name: Check README
+        run: readme-doctor . --min-score ${{ inputs.min-score }}

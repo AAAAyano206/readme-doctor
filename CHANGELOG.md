@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.1 — 2026-11-29
+
+- 新增可复用工作流 `.github/workflows/readme-check.yml`：`on: workflow_call`，输入 `min-score` / `python-version`，其他仓库一行引用即可
+
 ## v0.1.0 — 2026-11-29
 
 第一个版本。

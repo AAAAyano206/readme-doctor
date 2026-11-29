@@ -43,6 +43,18 @@ readme-doctor --json --min-score 80
 for repo in ~/work/projects/*/; do readme-doctor "$repo" --min-score 60 || echo "需要补：$repo"; done
 ```
 
+## 在 CI 里复用
+
+不想每个仓库都写一遍安装步骤的话，直接调这个仓库的可复用工作流：
+
+```yaml
+jobs:
+  readme:
+    uses: AAAAyano206/readme-doctor/.github/workflows/readme-check.yml@v0.1.1
+    with:
+      min-score: 75
+```
+
 ## 检查项
 
 | 项目 | 说明 |
