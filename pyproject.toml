@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "readme-doctor"
+version = "0.1.0"
+description = "给 README 做体检：该有的都有吗，链接还活着吗，能拿去发版吗"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ayano" }]
+keywords = ["readme", "lint", "documentation", "cli", "github"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+readme-doctor = "readmedoctor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/AAAAyano206/readme-doctor"
+Repository = "https://github.com/AAAAyano206/readme-doctor"
+
+[tool.hatch.build.targets.wheel]
+packages = ["readmedoctor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
